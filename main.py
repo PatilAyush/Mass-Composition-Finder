@@ -1,5 +1,6 @@
 # I made a dictionary which contains the first 118 elements of the periodic table, it contains all the required information to find the composition namely: the symbol, name, atomic/molar mass, and the valencies
 # The steps that you need to take to find the molecular formula of a compound is as follows
+
 '''
   1. Recieve the percentage of each element in the sample
   2. Find the number of moles present of each element
@@ -9,6 +10,8 @@
   6. This factor will then be multiplied to the subscripts of each element in the empirical formula to give you the molecular formula
 '''
 
+
+# Basically the periodic table
 elements = {
     1: {"Symbol": "H", "Name": "Hydrogen", "Atomic Mass": 1.008, "Valencies": [1, -1]},
     2: {"Symbol": "He", "Name": "Helium", "Atomic Mass": 4.0026, "Valencies": [0]},
@@ -129,17 +132,30 @@ elements = {
     117: {"Symbol": "Ts", "Name": "Tennessine", "Atomic Mass": 294, "Valencies": [-1, 1, 3, 5]},
     118: {"Symbol": "Og", "Name": "Oganesson", "Atomic Mass": 294, "Valencies": [0]}
 }
+substance = {} # Stores the elements with their masses 
+moles = {} # Stores the elements with their number of moles
+
+loopNumb = int(input("Enter the number of elements in the substance: ")) 
+
+
+
+# Step 1: Adding elements and their percentage to the substance dict
+for i in range(1, loopNumb + 1): 
+    currentElement = input(f"Enter element {i}'s name: ")
+    substance[currentElement] = int(input(f"What is element {i}'s percentage?: "))
+
+# Adding total mass to the dict
+substanceMass = int(input("State the mass of the substance: ")) 
+
+# Step 2: Finding the number of moles present (n = m/M)
+for element, percentage in substance.items():
+    for i in range(1, len(elements)+1):
+        if element == elements[i]["Name"] or element == elements[i]["Symbol"]:
+            n = percentage/elements[i]["Atomic Mass"]
+            moles[element + " moles"] = n
+
+print(substance) 
+print(moles)
+
 
   
-
-
-
-
-
-
-
-
-
-
-
-
