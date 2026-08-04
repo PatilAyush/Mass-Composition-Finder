@@ -132,8 +132,11 @@ elements = {
     117: {"Symbol": "Ts", "Name": "Tennessine", "Atomic Mass": 294, "Valencies": [-1, 1, 3, 5]},
     118: {"Symbol": "Og", "Name": "Oganesson", "Atomic Mass": 294, "Valencies": [0]}
 }
-substance = {} # Stores the elements with their masses 
+substance = {} # Stores the elements with their masses
+
 moles = {} # Stores the elements with their number of moles
+
+moleRatios = {} # Blank list to store mole ratios
 
 loopNumb = int(input("Enter the number of elements in the substance: ")) 
 
@@ -150,12 +153,24 @@ substanceMass = int(input("State the mass of the substance: "))
 # Step 2: Finding the number of moles present (n = m/M)
 for element, percentage in substance.items():
     for i in range(1, len(elements)+1):
-        if element == elements[i]["Name"] or element == elements[i]["Symbol"]:
+        if element.lower() == elements[i]["Name"].lower() or element.lower() == elements[i]["Symbol"].lower():
             n = percentage/elements[i]["Atomic Mass"]
-            moles[element + " moles"] = n
+            moles[elements[i]["Name"] + " moles"] = n
+            break
+
+# Step 3: Finding the mole ratios
+for element, moleValues in moles.items():
+    moleRatios[element.replace(" moles", "")] = (moleValues/min(moles.values()))
+
+
+    
+
+
+
 
 print(substance) 
 print(moles)
+print(moleRatios)
 
 
   
