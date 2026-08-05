@@ -138,17 +138,22 @@ moles = {} # Stores the elements with their number of moles
 
 moleRatios = {} # Blank list to store mole ratios
 
-loopNumb = int(input("Enter the number of elements in the substance: ")) 
+molecularFormula = {}
+
+empiricalMass = 0 # Stores the mass of the empirical formula 
+
+
+loopNumb = int(input("\nEnter the number of elements in the substance: ")) 
 
 
 
 # Step 1: Adding elements and their percentage to the substance dict
 for i in range(1, loopNumb + 1): 
     currentElement = input(f"Enter element {i}'s name: ")
-    substance[currentElement] = int(input(f"What is element {i}'s percentage?: "))
+    substance[currentElement] = float(input(f"What is element {i}'s percentage?: "))
 
 # Adding total mass to the dict
-substanceMass = int(input("State the mass of the substance: ")) 
+substanceMass = float(input("State the mass of the substance: ")) 
 
 # Step 2: Finding the number of moles present (n = m/M)
 for element, percentage in substance.items():
@@ -162,15 +167,32 @@ for element, percentage in substance.items():
 for element, moleValues in moles.items():
     moleRatios[element.replace(" moles", "")] = (moleValues/min(moles.values()))
 
+#Step 4: Converting to whole numbers and getting the empirical formula
 
-    
+factor = 1
 
+while True:
+    if all(abs(ratio * factor - round(ratio * factor)) < 0.05 for ratio in moleRatios.values()):
+        break
+    factor += 1
 
+for x, y in moleRatios.items():
+    moleRatios[x] = round(y * factor)
 
+for i in elements.keys():
+    for j, k in moleRatios.items():
+        if j == elements[i]["Name"]:
+            empiricalMass = k * elements[i]["Atomic Mass"] + empiricalMass
 
-print(substance) 
-print(moles)
-print(moleRatios)
+molecularFactor = substanceMass / empiricalMass
 
-
-  
+for element, ratio in moleRatios.items():
+    for i in elements.keys():
+        if element == elements[i]["Name"]:
+            molecularFormula[elements[i]["Symbol"]] = round(ratio * molecularFactor)
+            break
+print("")
+print("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -")
+print("")
+print("Empirical Formula:", moleRatios)
+print("Molecular Formula:", molecularFormula)
